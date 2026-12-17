@@ -1,0 +1,6 @@
+Scenario,Precision,Recall,ROC_AUC,Saved_vs_no_visits,Savings_kept_%
+Normal input,0.413,0.271,0.679,300694,100.0
+30% missing soil & canopy,0.411,0.27,0.675,299222,99.5
+Soil sensor offline,0.408,0.268,0.675,296406,98.6
+Canopy sensor offline,0.406,0.267,0.672,294742,98.0
+All canopy patches broken,0.413,0.271,0.679,300694,100.0

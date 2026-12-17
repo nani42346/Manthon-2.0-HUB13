@@ -1,0 +1,5 @@
+plot_group,Plots,Observations,Soil_moisture,Canopy_index,Stress_percent,Yield_loss_percent,What it means for the manager
+Healthy,7459,182360,37.28,0.77,11.9,0.98,"Lowest risk, but still not zero"
+Moderate Watchlist,2780,68037,32.34,0.68,21.91,2.5,Average risk. Keep watching
+Dry or Weak Canopy,7241,176969,25.81,0.56,34.23,5.39,Highest risk. Most field visits go here
+No Stable Group,2120,51850,32.45,0.68,21.65,2.49,Readings do not agree. Check individual days

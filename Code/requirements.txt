@@ -1,0 +1,9 @@
+# Libraries for Code/UC04_Agriculture_ML_DL_Colab.ipynb (tested with Python 3.11)
+# Google Colab already has most of these.
+jupyter
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+xgboost==3.2.0
+torch

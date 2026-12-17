@@ -1,0 +1,6 @@
+Check,Result,Passed
+Queue stays within 15% cap,15.00%,True
+Chosen model beats driest-soil rule,"+24,128 units saved",True
+Calibration gap under 3 points,1.11 points,True
+Keeps >= 80% savings at 30% missing sensors,99.5%,True
+Prompt injection & duplicate tests pass,passed,True

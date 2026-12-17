@@ -1,0 +1,3 @@
+Option,Precision,Recall,Cost,Saved,Train_sec,Predict_ms_per_1000
+Driest soil first (simple rule),0.386,0.254,1004674,276566,0.0,0.0
+CHOSEN: Logistic + Ridge (ML),0.413,0.271,980546,300694,0.33,0.223

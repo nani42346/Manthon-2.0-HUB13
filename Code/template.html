@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriReview - Crop Stress Field Review</title>
+<link rel="icon" href="data:image/svg+xml;base64,__ICON__">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf5;--soft:#f1f3e8;--line:#dfe3d6;--ink:#1d241b;--ink2:#4d554a;--dark:#173417;--green:#3f7d32;--lime:#a9cf7c;--pale:#b9c9a8;--serif:'Source Serif 4',Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lato,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.6rem;margin:32px 0 12px}h3{font-size:1.15rem;line-height:1.3}
+svg{display:block}a{color:#245021}
+:focus-visible{outline:3px solid #8dbb5c;outline-offset:2px}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .bar{display:flex;align-items:center;gap:28px;padding:10px 20px;max-width:1360px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.35rem Georgia,serif;color:var(--ink);text-decoration:none}.logo span{color:var(--green)}.logo img{width:36px;height:36px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:7px 12px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{background:var(--soft)}nav a[aria-current]{background:#e9eadb;font-weight:700}
+.btn{display:inline-flex;gap:9px;align-items:center;font:inherit;font-size:.97rem;padding:10px 17px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--green)}.btn.main{background:var(--dark);border-color:var(--dark);color:#fff}.btn.main:hover{background:#245021}.btn:disabled{opacity:.45;cursor:default}
+.sec{display:none}.sec.on{display:block}
+.head{padding:30px 0 16px}.head h1{font-size:2.2rem}.head p{color:var(--ink2);max-width:68ch;margin-top:6px}
+
+.hero{background:linear-gradient(90deg,rgba(251,250,245,.97),rgba(251,250,245,.86) 34%,rgba(251,250,245,0) 64%),url(data:image/jpeg;base64,__PHOTO__) center 62%/cover}
+.hero .wrap{position:relative;padding:64px 0 60px;min-height:500px}
+.pill{display:inline-flex;gap:7px;align-items:center;background:#eef3e6;color:#245021;border-radius:99px;padding:5px 13px;font-size:.88rem;font-weight:700}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.1;margin:18px 0 14px;color:#141a13}.hero h1 span{display:block;color:var(--green)}
+.hero p{font-size:1.08rem;color:#2f372d;max-width:42ch;margin-bottom:26px}.row{display:flex;gap:14px;flex-wrap:wrap}
+.glass{position:absolute;right:0;bottom:34px;display:flex;gap:26px;align-items:center;color:#fff;background:rgba(25,48,22,.86);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 22px;font-size:.9rem;line-height:1.35}
+.glass .l{display:flex;gap:11px;align-items:center;margin:8px 0}.glass b{display:block;font-size:1rem}.dot{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#245021}
+.glass .g{text-align:center;width:130px}.glass .g svg{margin:0 auto 4px}
+.center{text-align:center;margin:44px 0 22px}.center h2{font-size:2.05rem;margin:8px 0 4px}.center p{color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;color:var(--ink);text-decoration:none}a.card:hover{border-color:var(--green)}
+.ico{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--green);margin-bottom:14px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin-bottom:6px}.card p{color:var(--ink2);font-size:.96rem;margin-bottom:16px}.card .go{margin-top:auto;display:flex;gap:8px;align-items:center;color:#245021;font-size:.95rem}
+.band{display:grid;grid-template-columns:repeat(4,1fr);background:var(--dark);color:#fff;border-radius:14px;padding:26px 10px;margin:30px 0 40px;text-align:center}
+.band div+div{border-left:1px solid rgba(255,255,255,.2)}.band svg{margin:0 auto 4px;color:var(--lime)}.band b{display:block;font-size:1.75rem;line-height:1.25}.band span{color:#e4ecdc;font-size:.95rem}
+.tri{display:grid;grid-template-columns:1.1fr 250px 1.6fr;gap:44px;align-items:start}.tri h2{font-size:2.05rem;margin:8px 0 10px}.tri h2 em{font-style:normal;color:var(--green)}.tri>div>p{color:var(--ink2)}
+.ticks{list-style:none;margin:16px 0 22px}.ticks li{display:flex;gap:10px;align-items:center;margin:10px 0}.ticks i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#245021;color:#fff}
+.phone{border:7px solid #141a13;border-radius:34px;padding:18px 13px 14px;box-shadow:0 12px 28px rgba(23,52,23,.16);background:var(--bg)}
+.pc{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-top:9px;font-size:.9rem;line-height:1.4}.pc b{display:block;font-size:1rem;color:#245021}
+small,.cap{color:#5b6358;font-size:.86rem;line-height:1.4}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.panel>svg{width:100%;height:auto;border-radius:10px;margin:10px 0}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;background:#eff1e6;border-radius:14px;padding:22px 24px;margin:36px 0 10px}.foot div{display:flex;gap:12px;font-size:.95rem;line-height:1.45}.foot svg{flex:none;color:var(--green)}.foot b{display:block}
+footer{padding:14px 0 40px}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.seg button,.tabs button{font:inherit;font-size:.95rem;border:0;background:none;color:var(--ink);cursor:pointer}
+.seg button{padding:8px 15px}.seg button+button{border-left:1px solid var(--line)}.seg [aria-pressed=true]{background:#dfe7d4;font-weight:700}
+.filters{display:grid;grid-template-columns:repeat(4,1fr) 1.05fr 1.05fr 1.3fr;gap:12px;margin:16px 0}
+label{display:block;font-size:.9rem}select,input{font:inherit;font-size:.95rem;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);height:42px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}.two>*{min-width:0}.two h2{margin-top:24px}.split{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:start}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eceee6;white-space:nowrap}th{background:#f6f6ee;color:#5b6358;font-weight:700;font-size:.86rem}tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums}.wrapcell{white-space:normal;min-width:200px}
+.pick tbody tr{cursor:pointer}.pick tbody tr:hover{background:#f4f7ee}.pick tbody tr[aria-selected=true]{background:#e2ebd6}
+.meter{display:inline-block;vertical-align:middle;width:60px;height:7px;border-radius:4px;background:#e6eadd;margin-right:9px}.meter i{display:block;height:100%;border-radius:4px;background:var(--green)}
+.tag{display:inline-block;font-size:.82rem;padding:2px 9px;border-radius:5px;background:#e8f0df;color:#245021;border:1px solid #bcd3a6}.tag.unc{background:#fdf1d6;color:#744a08;border-color:#dcb15c}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.rec{display:flex;gap:16px;align-items:center}.rec p{color:var(--ink2)}.rec svg{flex:none}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:7px 12px;font-size:.94rem;line-height:1.5;margin:14px 0}.kv dt{color:#5b6358}.kv dd{overflow-wrap:anywhere}
+.msg{border-radius:8px;padding:11px 14px;margin:12px 0;font-size:.95rem;background:#eaf1e2;border:1px solid #c9dab6}.msg.warn{background:#fdf5df;border-color:#e6c67f;color:#5f3d06}.msg.bad{background:#fbe9e6;border-color:#e4aba2;color:#7a2015}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}.edit td{padding:4px}.edit input{margin:0;height:38px;min-width:84px;background:#fff;text-align:right}
+.edit input:invalid{border-color:#b3261e;background:#fbe9e6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.stat b{display:block;font-size:1.9rem;font-weight:400;line-height:1.3}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-top:26px;flex-wrap:wrap}.tabs button{padding:9px 0;border-bottom:3px solid transparent}.tabs [aria-selected=true]{border-color:var(--dark);font-weight:700}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;font-size:.9rem;margin-bottom:8px}.bars .b{display:flex;align-items:center;gap:8px}.bars .b i{height:20px;min-width:2px;border-radius:0 4px 4px 0;background:var(--green)}.bars .b i.dim{background:var(--pale)}
+.checks{list-style:none}.checks li{display:flex;gap:9px;margin:9px 0}.checks svg{flex:none;margin-top:3px;color:var(--green)}.lim{padding-left:22px}.lim li{margin:7px 0;max-width:90ch}
+#load{padding:60px 0;text-align:center;color:var(--ink2)}
+@media(max-width:960px){.cards,.stats{grid-template-columns:1fr 1fr}.tri,.two,.split,.foot{grid-template-columns:minmax(0,1fr)}.two{gap:0}.phone{max-width:270px}.filters{grid-template-columns:1fr 1fr}
+.hero .wrap{min-height:0;padding:40px 0}.hero{background:linear-gradient(rgba(251,250,245,.94),rgba(251,250,245,.8)),url(data:image/jpeg;base64,__PHOTO__) center/cover}.glass{position:static;margin-top:26px;width:fit-content}
+header{position:static}header .bar{flex-wrap:wrap;gap:8px}.band{grid-template-columns:1fr 1fr;gap:22px 0}.band div:nth-child(3){border-left:0}}
+@media(max-width:560px){.cards,.stats{grid-template-columns:minmax(0,1fr)}.tabs{gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home"><img src="data:image/svg+xml;base64,__ICON__" alt=""><b>Agri<span>Review</span></b></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#queue">Field Queue</a><a href="#check">Check a Plot</a><a href="#groups">Plot Groups</a><a href="#results">Model Results</a><a href="#report">Report</a></nav></div></header>
+<main>
+<div id="load" class="wrap" role="status">Loading field records...</div>
+<section class="sec" id="p-home"></section>
+
+<section class="sec wrap" id="p-queue">
+<div class="head"><h1>Field Queue</h1><p>Plots ranked by seven-day stress risk. Select a row to see the evidence behind it.</p></div>
+<div class="seg" id="view" role="group" aria-label="Records"><button data-v="queue" aria-pressed="true">Field queue</button><button data-v="not" aria-pressed="false">Not selected</button><button data-v="out" aria-pressed="false">Outside the decision view</button></div>
+<div class="filters" id="filters">
+<label>Farm<select id="f-farm"></select></label><label>Crop<select id="f-crop"></select></label>
+<label>Evidence<select id="f-ev"><option value="">All</option><option value="1">Uncertain</option><option value="0">Complete</option></select></label>
+<label>Plot group<select id="f-group"></select></label><label>From<input type="date" id="f-from"></label><label>To<input type="date" id="f-to"></label>
+<label>Find plot or record<input id="f-find" placeholder="PL012189"></label></div>
+<div id="q-body"></div></section>
+
+<section class="sec wrap" id="p-check">
+<div class="head"><h1>Check a Plot</h1><p>Enter up to 7 daily readings, oldest first. The last row is today. Leave a cell empty if the reading is missing.</p></div>
+<div class="two"><label>Start from an example<select id="c-ex"></select></label><label>Or load a real plot<input id="c-plot" placeholder="PL012189"></label></div>
+<p class="cap" id="c-note" style="margin:10px 0" role="status"></p>
+<div class="split"><div><div class="scroll"><table class="edit"><thead><tr><th>Day</th><th>Soil moisture %</th><th>Air temp C</th><th>Rainfall mm</th><th>Canopy index</th><th>Growth day</th></tr></thead><tbody id="c-rows"></tbody></table></div>
+<div class="row" style="margin:12px 0"><button class="btn" id="c-add">Add a day</button><button class="btn" id="c-del">Remove last day</button></div>
+<p><b>What the model uses:</b> today's five readings, the averages of the last 3 and 7 readings, and the change since the last reading. It does not use crop type, field notes or canopy images, because they did not improve the queue.</p></div>
+<div class="box" id="c-out" aria-live="polite"></div></div></section>
+
+<section class="sec wrap" id="p-groups"></section>
+<section class="sec wrap" id="p-results"></section>
+<section class="sec wrap" id="p-report"></section>
+</main>
+<footer class="wrap cap">Simulated data. This is not a crop diagnosis or treatment advice. Field photo: U.S. Department of Agriculture, public domain.</footer>
+
+<script id="records" type="text/plain">__RECORDS__</script>
+<script id="outside" type="text/plain">__OUTSIDE__</script>
+<script>
+const D = __DATA__, M = D.model, T = D.t, C = {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (x, d = 0) => x == null ? '-' : Number(x).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+// ---------- small drawings
+const P = {leaf:'M12 21V11M12 13C12 8 8 6 4 6c0 5 3 8 8 8M12 11c0-4 3-7 8-7 0 5-3 8-8 8', list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', drop:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',
+ grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', chart:'M5 20v-6M10 20v-9M15 20v-5M20 20V8M4 9l5-4 5 3 6-5', box:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', check:'M5 12l5 5 9-10',
+ out:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM7 17L17 7', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z', go:'M4 12h15M13 6l6 6-6 6', no:'M6 6l12 12M18 6L6 18'};
+const icon = (n, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const ring = (v, label, s = 84, track = '#dfe6d8', color = '#3f7d32', ink = '#1d241b') => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" role="img" aria-label="${esc(label)}"><circle cx="50" cy="50" r="40" fill="none" stroke="${track}" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${251.3 * v} 251.3" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="23" font-weight="700" fill="${ink}">${esc(label)}</text></svg>`;
+const tag = u => `<span class="tag ${u ? 'unc' : ''}">${u ? '! Uncertain' : 'Evidence complete'}</span>`;
+const bars = (rows, d, hi) => { const m = Math.max(...rows.map(r => r[1])); return `<div class="bars">${rows.map(([n, v]) => `<span>${esc(n)}</span><span class="b"><i class="${hi && n !== hi ? 'dim' : ''}" style="width:${82 * v / m}%"></i>${num(v, d)}</span>`).join('')}</div>`; };
+// cols: [title, value function, is it a number]
+const table = (rows, cols) => `<div class="scroll"><table><thead><tr>${cols.map(c => `<th class="${c[2] ? 'n' : ''}">${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c[2] ? 'n' : ''}">${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const save = (name, text, type = 'text/csv') => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+const csv = rows => rows.map(r => r.map(v => { v = String(v ?? ''); if (/^[=+@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
+
+// ---------- records
+async function unpack(id) {
+  const raw = Uint8Array.from(atob($(id).textContent), c => c.charCodeAt(0));
+  return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+const get = (n, i) => { const c = C[n], v = c.a[i]; return v === c.missing ? null : v / c.scale; };
+const cat = (n, i) => D.cats[n][C[n].a[i]];
+const START = Date.parse(D.start + 'T00:00:00Z'), DAY = 864e5;
+const iso = d => new Date(START + d * DAY).toISOString().slice(0, 10);
+const nice = d => new Date(START + d * DAY).toLocaleDateString('en-GB', {day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC'});
+const plotId = i => 'PL' + String(C.plot.a[i]).padStart(6, '0'), recId = i => 'A' + String(C.rec.a[i]).padStart(7, '0');
+const lossRange = loss => { let g = 0; while (g < 9 && loss >= M.range_edges[g]) g++; return [M.range_low[g], M.range_high[g]]; };
+const reason = i => { const s = get('why_soil', i), c = get('why_canopy', i), d = get('why_drop', i), o = [];
+  if (s != null) o.push(`dry soil (3-day avg ${s.toFixed(1)}%)`); if (c != null) o.push(`weak canopy (3-day avg ${c.toFixed(2)})`); if (d != null) o.push(`soil moisture dropped ${d.toFixed(1)}`);
+  return o.join('; ') || 'combined moderate soil and canopy risk'; };
+const history = (i, n = 7) => { const o = []; for (let k = i; k >= 0 && C.plot.a[k] === C.plot.a[i] && o.length < n; k--) o.unshift(k); return o; };   // records are stored plot by plot
+let byRank, outside, lastOf = new Map();
+
+// ---------- scoring, the same steps as common.py
+function score(rows) {   // rows: [soil, temp, rain, canopy, growth], oldest first, null = missing
+  const mean = a => { a = a.filter(x => x != null); return a.length ? sum(a) / a.length : null; };
+  const soil = rows.map(r => r[0]), can = rows.map(r => r[3]), now = rows.at(-1), prev = rows.at(-2);
+  const diff = k => prev && now[k] != null && prev[k] != null ? now[k] - prev[k] : null;
+  const v = {soil_moisture_pct: now[0], air_temperature_c: now[1], rainfall_mm: now[2], canopy_index: now[3], growth_day: now[4], sm_roll3: mean(soil.slice(-3)), sm_roll7: mean(soil.slice(-7)),
+    ci_roll3: mean(can.slice(-3)), ci_roll7: mean(can.slice(-7)), sm_diff1: diff(0), ci_diff1: diff(3)};
+  let a = M.stress_bias, b = M.loss_bias;
+  M.features.forEach((f, j) => { const x = ((v[f] ?? M.median[j]) - M.mean[j]) / M.std[j]; a += x * M.stress_weights[j]; b += x * M.loss_weights[j]; });
+  const risk = 1 / (1 + Math.exp(-a)), loss = Math.min(100, Math.max(0, b)), weak = [], why = [];
+  if (now[0] == null) weak.push('soil moisture missing'); if (now[3] == null) weak.push('canopy index missing'); if ([1, 2, 4].some(k => now[k] == null)) weak.push('other sensor missing');
+  if (rows.length < 3) weak.push('fewer than 3 readings'); if (Math.abs(risk - M.cutoff) <= 0.02) weak.push('risk close to queue limit');
+  if (v.sm_roll3 != null && v.sm_roll3 < M.low_soil) why.push(`dry soil (3-reading average ${v.sm_roll3.toFixed(1)}%)`);
+  if (v.ci_roll3 != null && v.ci_roll3 < M.low_canopy) why.push(`weak canopy (3-reading average ${v.ci_roll3.toFixed(2)})`);
+  if (v.sm_diff1 != null && v.sm_diff1 < M.big_drop) why.push(`soil moisture dropped ${Math.abs(v.sm_diff1).toFixed(1)} points`);
+  return {risk, loss, range: lossRange(loss), weak, why: why.length ? why : ['no single strong sign, the readings are combined'], none: soil.every(x => x == null) && can.every(x => x == null)};
+}
+
+// ---------- home
+const exec = Object.fromEntries(T.executive_view.map(r => [r['Executive view'], r.Value])), tests = T.final_test_comparison, best = tests.at(-1), rule = tests.at(-2), clean = s => s.replace('CHOSEN: ', '');
+let farms;
+function home() {
+  const i = byRank[0], risk = get('risk', i), s = get('soil', i), c = get('canopy', i), loss = get('loss', i), lr = lossRange(loss);
+  const shapes = ['0,0 150,0 138,92 0,104', '156,0 318,0 306,84 144,92', '324,0 470,0 474,78 312,84', '476,0 620,0 620,70 480,78', '0,110 138,98 126,220 0,220', '144,98 306,90 300,220 132,220', '312,90 474,84 486,220 306,220', '480,84 620,76 620,220 492,220'];
+  const mid = [[70, 52], [230, 46], [395, 44], [548, 40], [64, 165], [218, 160], [394, 157], [555, 152]], lo = Math.min(...farms.map(f => f.share)), hi = Math.max(...farms.map(f => f.share));
+  const map = farms.map((f, k) => { const t = (f.share - lo) / (hi - lo), rgb = [196, 216, 172].map((p, j) => Math.round(p + ([36, 80, 33][j] - p) * t)), ink = t > .5 ? '#fff' : '#1d241b';
+    return `<polygon points="${shapes[k]}" fill="rgb(${rgb})"/><text x="${mid[k][0]}" y="${mid[k][1]}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">${f.farm}</text><text x="${mid[k][0]}" y="${mid[k][1] + 19}" text-anchor="middle" font-size="14" fill="${ink}">${num(100 * f.share, 1)}%</text>`; }).join('');
+  const card = (h, ic, t, p) => `<a class="card" href="#${h}"><span class="ico">${icon(ic, 26)}</span><h3>${t}</h3><p>${p}</p><span class="go">Open ${t} ${icon('go', 17)}</span></a>`;
+  const stat = (ic, k, t) => `<div>${icon(ic, 30)}<b>${exec[k]}</b><span>${t}</span></div>`;
+  $('#p-home').innerHTML = `<div class="hero"><div class="wrap"><span class="pill">${icon('leaf', 16)} Seven-day crop stress risk</span><h1>Know which plots<span>to visit first.</span></h1>
+  <p>AgriReview ranks crop plots by stress risk, shows the evidence behind each choice, and keeps field visits within the 15% limit.</p>
+  <div class="row"><a class="btn main" href="#queue">Open field queue ${icon('go', 17)}</a><a class="btn" href="#check">Check a plot ${icon('leaf', 17)}</a></div>
+  <div class="glass"><div><div class="l"><span class="dot">${icon('list', 19)}</span><span>Visit limit used<b>${exec['Capacity used (% of eligible)']}%</b></span></div><div class="l"><span class="dot">${icon('shield', 19)}</span><span>Release status<b>Supervised pilot</b></span></div></div>
+  <div class="g">${ring(best.Precision, num(100 * best.Precision) + '%', 88, 'rgba(255,255,255,.25)', '#a9cf7c', '#fff')}of selected records had stress</div></div></div></div>
+  <div class="wrap"><div class="center"><h2>From messy records to clear visits</h2><p>Four tools for farm managers and field teams.</p></div>
+  <div class="cards">${card('queue', 'list', 'Field Queue', 'See the ranked visit list. Filter it by farm, crop or date, and open any record.')}${card('check', 'drop', 'Check a Plot', 'Enter recent soil, weather and canopy readings and get the stress risk.')}
+  ${card('groups', 'grid', 'Plot Groups', 'Compare healthy, moderate and dry plots, and see which plots fit no group.')}${card('results', 'chart', 'Model Results', 'See how 6 models compare, where the queue fails, and what we cannot claim.')}</div>
+  <div class="band">${stat('box', 'Delivered objects', 'Records delivered')}${stat('check', 'Eligible observations', 'Eligible observations')}${stat('out', 'Objects outside the decision view', 'Outside the decision view')}${stat('eye', 'Observations selected for field review', 'Selected for field review')}</div>
+  <div class="tri"><div><h2>Evidence that <em>travels</em> with every visit</h2><p>Field teams see why a plot was chosen, what is missing, and how large the yield loss could be.</p>
+  <ul class="ticks">${['Every record shows its reasons', 'Weak evidence is clearly marked', 'Field notes are never followed as commands'].map(t => `<li><i>${icon('check', 14)}</i>${t}</li>`).join('')}</ul><a class="btn main" href="#report">Read the report ${icon('go', 17)}</a></div>
+  <div class="phone"><h3>First visit</h3><small>Plot ${plotId(i)}, farm ${cat('farm', i)}, ${cat('crop', i)}</small>
+  <div class="pc"><span>Stress risk<b>${risk > .5 ? 'High' : 'Medium'}</b></span>${ring(risk, num(100 * risk) + '%', 56)}</div>
+  ${s == null ? '' : `<div class="pc"><span>Soil moisture<b>${num(s, 1)}%</b></span>${ring(s / 100, num(s) + '%', 56)}</div>`}${c == null ? '' : `<div class="pc"><span>Canopy index<b>${num(c, 2)}</b></span>${ring(c, num(c, 2), 56)}</div>`}
+  <div class="pc"><span>Expected yield loss<b>${num(loss, 1)}%</b><small>Range ${num(lr[0])}% to ${num(lr[1])}%</small></span></div></div>
+  <div class="panel"><h3>Farm overview</h3><small>Share of each farm's records selected for a visit. Drawing only, not a real map.</small><svg viewBox="0 0 620 220" role="img" aria-label="Share of records selected, by farm"><rect width="620" height="220" fill="#f1f3e8"/>${map}</svg>
+  ${table([...byRank.slice(0, 4)], [['Rank', i => C.rank.a[i]], ['Plot', plotId], ['Farm', i => cat('farm', i)], ['Crop', i => cat('crop', i)], ['Stress risk', i => num(100 * get('risk', i), 1) + '%', 1]])}</div></div>
+  <div class="foot"><div>${icon('eye', 28)}<span><b>Not selected does not mean safe</b>On unseen plots the queue finds ${num(100 * best.Recall)}% of stress events and misses ${num(100 - 100 * best.Recall)}%.</span></div>
+  <div>${icon('shield', 28)}<span><b>Simulated data</b>This is not a crop diagnosis and not treatment advice.</span></div><div>${icon('leaf', 28)}<span><b>People decide</b>A person reviews every selected record before a visit.</span></div></div></div>`;
+}
+
+// ---------- field queue
+const PAGE = 50; let view = 'queue', found = [], at = 0, chosen = 0;
+function search() {
+  at = chosen = 0;
+  const out = view === 'out', find = $('#f-find').value.trim().toUpperCase();
+  document.querySelectorAll('#filters select,#filters input[type=date]').forEach(e => e.disabled = out);
+  if (out) found = outside.filter(r => !find || r[0].includes(find) || r[1].includes(find));
+  else {
+    const v = id => $(id).value, farm = v('#f-farm'), crop = v('#f-crop'), ev = v('#f-ev'), grp = v('#f-group');
+    const day = (id, or) => v(id) ? Math.round((Date.parse(v(id) + 'T00:00:00Z') - START) / DAY) : or, a = day('#f-from', 0), b = day('#f-to', 255), full = D.cats.uncertain_because.indexOf('');
+    found = Array.from(view === 'queue' ? byRank.subarray(0, D.queue) : byRank.subarray(D.queue)).filter(i => (farm === '' || C.farm.a[i] == farm) && (crop === '' || C.crop.a[i] == crop) && (grp === '' || C.plot_group.a[i] == grp)
+      && (ev === '' || (C.uncertain_because.a[i] !== full) == (ev === '1')) && C.day.a[i] >= a && C.day.a[i] <= b && (!find || plotId(i).includes(find) || recId(i).includes(find)));
+  }
+  drawQueue();
+}
+function drawQueue() {
+  const box = $('#q-body'), out = view === 'out', part = found.slice(at, at + PAGE);
+  if (!found.length) { box.innerHTML = '<div class="msg">No record matches these filters. Remove a filter, or look in another view.</div>'; return; }
+  const text = out ? `<b>${num(found.length)}</b> deliveries. They are not scored, and their original values are kept.`
+    : `<b>${num(found.length)}</b> records from <b>${num(new Set(found.map(i => C.plot.a[i])).size)}</b> plots. <b>${num(100 * found.filter(i => cat('uncertain_because', i)).length / found.length)}%</b> are marked uncertain.`;
+  const pager = `<div class="pager"><button class="btn" id="prev" ${at ? '' : 'disabled'}>Previous</button><span>${num(at + 1)} to ${num(Math.min(at + PAGE, found.length))} of ${num(found.length)}</span><button class="btn" id="next" ${at + PAGE < found.length ? '' : 'disabled'}>Next</button></div>`;
+  const top = `<div class="line"><span role="status">${text}</span><button class="btn" id="dl">Download these records</button></div>`;
+  if (out) box.innerHTML = top + table(part, [['Record', r => r[0]], ['Plot', r => r[1]], ['Original farm', r => r[2]], ['Original time', r => r[3]], ['Reason', r => r[4]]]) + pager;
+  else {
+    box.innerHTML = `${top}<div class="split"><div><div class="scroll" style="max-height:640px"><table class="pick"><thead><tr><th class="n">Rank</th><th>Plot</th><th>Farm</th><th>Crop</th><th>Date</th><th>Stress risk</th><th class="n">Yield loss</th><th>Evidence</th></tr></thead><tbody>${part.map((i, k) => `<tr tabindex="0" data-k="${k}" aria-selected="${k === chosen}"><td class="n">${num(C.rank.a[i])}</td><td>${plotId(i)}</td><td>${cat('farm', i)}</td><td>${cat('crop', i)}</td><td>${nice(C.day.a[i])}</td><td><span class="meter"><i style="width:${100 * get('risk', i)}%"></i></span>${num(100 * get('risk', i), 1)}%</td><td class="n">${num(get('loss', i), 1)}%</td><td>${cat('uncertain_because', i) ? 'Uncertain' : 'Complete'}</td></tr>`).join('')}</tbody></table></div>${pager}</div><div class="box" id="detail" aria-live="polite"></div></div>`;
+    const pick = tr => { box.querySelector('[aria-selected=true]').setAttribute('aria-selected', 'false'); tr.setAttribute('aria-selected', 'true'); chosen = +tr.dataset.k; detail(part[chosen]); };
+    box.querySelectorAll('tr[data-k]').forEach(tr => { tr.onclick = () => pick(tr); tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(tr); } }; });
+    detail(part[chosen]);
+  }
+  $('#prev').onclick = () => { at -= PAGE; chosen = 0; drawQueue(); }; $('#next').onclick = () => { at += PAGE; chosen = 0; drawQueue(); };
+  $('#dl').onclick = () => out ? save('records_outside_view.csv', csv([['record_id', 'plot_id', 'farm_id', 'observed_at', 'status'], ...found]))
+    : save('field_review_records.csv', csv([['rank', 'record_id', 'plot_id', 'farm', 'crop', 'date', 'stress_risk', 'expected_yield_loss_pct', 'loss_low', 'loss_high', 'plot_group', 'evidence', 'uncertain_because', 'reason'],
+      ...found.map(i => { const l = get('loss', i), g = lossRange(l), u = cat('uncertain_because', i); return [C.rank.a[i], recId(i), plotId(i), cat('farm', i), cat('crop', i), iso(C.day.a[i]), get('risk', i), l, g[0].toFixed(1), g[1].toFixed(1), cat('plot_group', i), u ? 'UNCERTAIN' : 'EVIDENCE COMPLETE', u, reason(i)]; })]));
+}
+function soilChart(h) {
+  const p = h.map(k => [C.day.a[k], get('soil', k)]).filter(x => x[1] != null); if (p.length < 2) return '';
+  const a = p[0][0], b = p.at(-1)[0], top = Math.ceil(Math.max(...p.map(x => x[1])) / 10) * 10, X = d => 34 + 270 * (d - a) / (b - a), Y = v => 112 - 98 * v / top;
+  return `<h3 style="margin-top:8px">Soil moisture (%)</h3><svg viewBox="0 0 320 134" width="100%" role="img" aria-label="Soil moisture in the last readings" font-size="11" fill="#4d554a">${[0, top / 2, top].map(v => `<line x1="34" x2="304" y1="${Y(v)}" y2="${Y(v)}" stroke="#e7e9e0"/><text x="28" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+  <polyline fill="none" stroke="#3f7d32" stroke-width="2" points="${p.map(x => X(x[0]) + ',' + Y(x[1])).join(' ')}"/>${p.map(x => `<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="4" fill="#3f7d32" stroke="#fff" stroke-width="1.5"><title>${nice(x[0])}: ${num(x[1], 1)}%</title></circle>`).join('')}<text x="34" y="129">${nice(a).slice(0, 6)}</text><text x="304" y="129" text-anchor="end">${nice(b).slice(0, 6)}</text></svg>`;
+}
+function detail(i) {
+  const risk = get('risk', i), loss = get('loss', i), g = lossRange(loss), u = cat('uncertain_because', i), sel = C.rank.a[i] <= D.queue, h = history(i), f = (n, d) => k => get(n, k) == null ? 'missing' : num(get(n, k), d);
+  $('#detail').innerHTML = `<div class="rec">${ring(risk, num(100 * risk) + '%', 92)}<div><h3>${sel ? 'Visit' : 'Not selected'}, rank ${num(C.rank.a[i])}</h3><p>${plotId(i)}, farm ${cat('farm', i)}, ${cat('crop', i)}</p>${tag(u)}</div></div>
+  ${u ? `<div class="msg warn">Weak evidence: ${esc(u)}. Check this before the visit.</div>` : ''}${sel ? '' : '<div class="msg">Not selected does not mean safe.</div>'}
+  <dl class="kv"><dt>Why</dt><dd>${reason(i)}</dd><dt>Stress risk</dt><dd>${num(100 * risk, 1)}% in the next 7 days</dd><dt>Yield loss</dt><dd>${num(loss, 1)}% expected, range ${num(g[0])}% to ${num(g[1])}%</dd><dt>Expected saving</dt><dd>${num(64 * risk - 5, 1)} units, if the visit avoids the stress cost</dd>
+  <dt>Plot group</dt><dd>${esc(cat('plot_group', i))}</dd><dt>Record and time</dt><dd>${recId(i)}, ${nice(C.day.a[i])}</dd><dt>Field note</dt><dd>"${esc(cat('note', i) || 'empty')}" (shown only, never used)</dd></dl>${soilChart(h)}
+  <details style="margin-top:10px"><summary>Last readings of this plot</summary>${table(h, [['Date', k => nice(C.day.a[k]).slice(0, 6)], ['Soil %', f('soil', 1), 1], ['Canopy', f('canopy', 2), 1], ['Temp C', f('temp', 1), 1], ['Rain mm', f('rain', 1), 1]])}</details>`;
+}
+
+// ---------- check a plot
+const EX = {'Dry plot with a weak canopy': [[22, 28, 1, .48, 40], [19.5, 30, 0, .44, 41], [17, 31, 0, .41, 42]], 'Moist plot with a full canopy': [[38, 24, 8, .8, 40], [37, 25, 4, .81, 41], [39.5, 24, 9, .82, 42]],
+ 'Soil sensor missing today': [[24, 27, 2, .55, 40], [22, 28, 0, .52, 41], [null, 29, 0, .5, 42]], 'Soil and canopy sensors offline': [[null, 27, 2, null, 40], [null, 28, 0, null, 41], [null, 29, 0, null, 42]]};
+const LIM = [[0, 100], [-20, 65], [0, 500], [0, 1], [0, 365]], NAME = ['Soil moisture', 'Air temperature', 'Rainfall', 'Canopy index', 'Growth day'];
+let rows = [];
+function drawRows() {
+  $('#c-rows').innerHTML = rows.map((r, i) => `<tr><td style="padding-left:10px">${i === rows.length - 1 ? 'Today' : '-' + (rows.length - 1 - i)}</td>${r.map((v, j) => `<td><input type="number" step="any" min="${LIM[j][0]}" max="${LIM[j][1]}" value="${v ?? ''}" data-i="${i}" data-j="${j}" aria-label="${NAME[j]}, row ${i + 1}"></td>`).join('')}</tr>`).join('');
+  $('#c-add').disabled = rows.length >= 7; $('#c-del').disabled = rows.length <= 1; drawScore();
+}
+function drawScore() {
+  const box = $('#c-out');
+  if (document.querySelector('#c-rows input:invalid')) { box.innerHTML = '<h3>Check the red cells</h3><p>A value is outside the possible range, so no risk is shown.</p>'; return; }
+  const used = rows.filter(r => r.some(v => v != null));
+  if (!used.length) { box.innerHTML = '<p>Add at least one reading to see a result.</p>'; return; }
+  const s = score(used);
+  if (s.none) { box.innerHTML = `<h3>No reliable result</h3><p style="margin:8px 0">${tag(1)}</p><div class="msg bad">Soil moisture and canopy index are both missing. Without them the ranking is almost random (ROC-AUC ${num(M.offline_auc, 2)}, where 0.50 is a coin toss), so no risk is shown.</div><p>Repair one of the two sensors, or send someone to look at the plot.</p>`; return; }
+  const over = s.risk >= M.cutoff;
+  box.innerHTML = `<div class="rec">${ring(s.risk, num(100 * s.risk) + '%', 104)}<div><h3>${over ? 'High enough for the queue' : 'Below the queue limit'}</h3><p>Stress risk in the next 7 days</p>${tag(s.weak.length)}</div></div>
+  <dl class="kv"><dt>Queue limit</dt><dd>${num(100 * M.cutoff, 1)}% risk, from the current 15% queue</dd><dt>Yield loss</dt><dd>${num(s.loss, 1)}% expected, range ${num(s.range[0])}% to ${num(s.range[1])}%</dd><dt>Why</dt><dd>${esc(s.why.join('; '))}</dd></dl>
+  ${s.weak.length ? `<div class="msg warn">Weak evidence: ${esc(s.weak.join('; '))}.</div>` : ''}${over ? '' : '<div class="msg">Below the limit does not mean safe.</div>'}`;
+}
+function loadPlot() {
+  const t = $('#c-plot').value.trim().toUpperCase(), m = /^(?:PL)?0*(\d+)$/.exec(t), i = m && lastOf.get(+m[1]), note = $('#c-note');
+  if (t && i != null) { const h = history(i); rows = h.map(k => ['soil', 'temp', 'rain', 'canopy', 'growth'].map(n => get(n, k))); note.textContent = `The last ${h.length} readings of ${plotId(i)}, up to ${nice(C.day.a[i])}.`; }
+  else { rows = EX[$('#c-ex').value].map(r => [...r]); note.textContent = t ? `Plot ${t} was not found. The example is shown instead.` : ''; }
+  drawRows();
+}
+
+// ---------- groups, results, report
+const title = (h, p) => `<div class="head"><h1>${h}</h1><p>${p}</p></div>`;
+function groups() {
+  const G = T.plot_groups, E = Object.fromEntries(T.error_investigation.map(r => [r.Plot_Group, r])), none = G.find(g => g.plot_group === 'No Stable Group'), all = sum(G.map(g => g.Observations)), h = E.Healthy, mean = 'What it means for the manager';
+  const cnt = {}, sel = {}; for (let i = 0; i < D.rows; i++) { const g = C.plot_group.a[i]; cnt[g] = (cnt[g] || 0) + 1; if (C.rank.a[i] <= D.queue) sel[g] = (sel[g] || 0) + 1; }
+  $('#p-groups').innerHTML = title('Plot Groups', 'Plots grouped by average soil moisture and canopy index. Outcomes are not used to place a plot in a group.')
+  + `<div class="stats">${G.map(g => `<div class="stat">${esc(g.plot_group)}<b>${num(g.Stress_percent, 1)}% stress</b>${num(g.Plots)} plots, ${num(g.Observations)} records<br><small>${esc(g[mean])}</small></div>`).join('')}</div>
+  <div class="msg"><b>${num(none.Observations)} observations (${num(100 * none.Observations / all, 1)}%) fit no stable group.</b> Their odd and even readings point to different groups, or the plot has too few readings. Look at each record instead.</div>
+  <div class="two"><div><h2>Where the visits go</h2>${bars(G.map(g => { const k = D.cats.plot_group.indexOf(g.plot_group); return [g.plot_group, 100 * (sel[k] || 0) / cnt[k]]; }), 1)}<p class="cap">Records selected for a visit (%)</p></div>
+  <div><h2>Where stress is missed</h2>${bars(G.map(g => [g.plot_group, E[g.plot_group]['Missed_%']]), 1)}<p class="cap">Stress events not visited, unseen plots (%)</p></div></div>
+  <div class="msg warn">In the Healthy group the queue missed <b>${num(h.Missed)} of ${num(h.Stress_Events)}</b> stress events on unseen plots. These plots look safe to the sensors, so plan some routine checks there.</div>
+  <h2>Group details</h2>${table(G, [['Group', g => g.plot_group], ['Plots', g => num(g.Plots), 1], ['Records', g => num(g.Observations), 1], ['Soil moisture %', g => num(g.Soil_moisture, 1), 1], ['Canopy index', g => num(g.Canopy_index, 2), 1], ['Stress %', g => num(g.Stress_percent, 1), 1], ['Yield loss %', g => num(g.Yield_loss_percent, 2), 1]])}
+  <h2>By farm</h2>${table(farms, [['Farm', f => f.farm], ['Records', f => num(f.n), 1], ['Selected', f => num(f.sel), 1], ['Selected %', f => num(100 * f.share, 1), 1], ['Average risk %', f => num(100 * f.risk, 1), 1], ['Average expected loss %', f => num(f.loss, 2), 1]])}`;
+}
+function results() {
+  const ev = Object.fromEntries(T.evidence_comparison.map(r => [r.Evidence, r])), sg = (x, d) => (x > 0 ? '+' : '') + num(x, d), cov = M.coverage, name = clean(best.Method), pr = T.test_uncertainty.map(f => 100 * f.Precision);
+  const X = v => 40 + 8.6 * v, Y = v => 240 - 5 * v, cal = T.calibration;
+  const tabs = {
+    'Model comparison': `<div class="two"><div><h2>Is the model worth using?</h2>${bars(tests.slice(1).map(r => [clean(r.Method), r.Saved_vs_no_visits]), 0, name)}<p class="cap">Cost units saved compared with no visits</p><p>Yes, but the gain over a simple rule is small: ${num(100 * (best.Precision - rule.Precision), 1)} points more precision than visiting the driest soil first.</p></div>
+      <div><h2>Why the simplest model?</h2>${bars(T.model_choice.map(r => [r.Model, r['Extra_cost_%']]), 2, name)}<p class="cap">Extra cost compared with the cheapest model (%)</p><p>All 6 models are within the range of luck. Logistic + Ridge is the simplest, the fastest to train and the easiest to explain.</p></div></div><br>
+      ${table(T.model_choice, [['Model', r => r.Model], ['Cost on validation plots', r => num(r.Cost), 1], ['ROC-AUC', r => num(r.ROC_AUC, 4), 1], ['Training seconds', r => num(r.Train_sec, 1), 1], ['Ms per 1,000 predictions', r => num(r.Predict_ms_per_1000, 2), 1], ['As good as the best', r => r.As_good_as_best ? 'Yes' : 'No']])}`,
+    'Evidence': `<h2>What does each type of evidence add?</h2>${table([['Plot history', 'Numbers + history', 'Yes'], ['Canopy images, after history', 'Numbers + history + image', 'No'], ['Field notes', 'Numbers + text', 'No']], [['Evidence', r => r[0]], ['Change in ROC-AUC', r => sg(ev[r[1]].AUC_gain, 4), 1], ['Lowest', r => sg(ev[r[1]].Gain_low, 4), 1], ['Highest', r => sg(ev[r[1]].Gain_high, 4), 1], ['Change in cost', r => num(ev[r[1]].Cost_change), 1], ['Used in the app', r => r[2]]])}
+      <br><p>Today's numbers alone reach a ROC-AUC of ${num(ev['Numbers only'].ROC_AUC, 4)}. Plot history is the only extra evidence that clearly helps. Most records have no valid canopy image, and field notes carry no signal.</p>`,
+    'Reliability': `<div class="two"><div><h2>Can you trust the risk number?</h2><svg viewBox="0 0 440 285" width="100%" role="img" aria-label="Predicted risk against real stress rate" font-size="12" fill="#4d554a">${[0, 10, 20, 30, 40].map(v => `<line x1="40" x2="427" y1="${Y(v)}" y2="${Y(v)}" stroke="#e7e9e0"/><text x="32" y="${Y(v) + 4}" text-anchor="end">${v}</text><text x="${X(v)}" y="258" text-anchor="middle">${v}</text>`).join('')}<line x1="${X(0)}" y1="${Y(0)}" x2="${X(45)}" y2="${Y(45)}" stroke="#8b9186" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <polyline fill="none" stroke="#3f7d32" stroke-width="2" points="${cal.map(c => X(100 * c.Predicted) + ',' + Y(100 * c.Real)).join(' ')}"/>${cal.map(c => `<circle cx="${X(100 * c.Predicted)}" cy="${Y(100 * c.Real)}" r="5" fill="#3f7d32" stroke="#fff" stroke-width="2"><title>Predicted ${num(100 * c.Predicted, 1)}%, real ${num(100 * c.Real, 1)}%</title></circle>`).join('')}<text x="233" y="278" text-anchor="middle">Predicted risk (%), compared with the real stress rate (%)</text></svg><p>Yes. Each point is a group of records. The points stay close to the dashed line, where predicted and real rates match.</p></div>
+      <div><h2>Is it stable across farms?</h2>${bars(T.test_uncertainty.map(f => [f.Farm, 100 * f.Precision]), 1)}<p class="cap">Selected records with stress (%)</p><p>Mostly. Precision goes from ${num(Math.min(...pr), 1)}% to ${num(Math.max(...pr), 1)}%.</p></div></div>
+      <h2>How good is the yield-loss estimate?</h2>${table(T.yield_loss_errors, [['Method', r => clean(r.Method)], ['MAE', r => num(r.MAE, 2), 1], ['RMSE', r => num(r.RMSE, 2), 1], ['Average predicted %', r => num(r.Avg_predicted, 2), 1], ['Average real %', r => num(r.Avg_actual, 2), 1]])}<br><p>RMSE is the fair score here. "Always zero" has the lowest MAE only because most records have no loss.</p>
+      <div class="msg"><b>Loss range corrected for this app.</b> The notebook adds the same margin to every record. Inside the queue, that range contained the real loss only ${num(100 * cov.old_queue)}% of the time. The app learns the range from similar records, and it now covers ${num(100 * cov.new_queue)}%.</div>`,
+    'Failure tests': `<h2>What happens when sensors break?</h2>${table(T.failure_tests, [['Input problem', r => r.Scenario], ['Precision', r => num(r.Precision, 3), 1], ['Recall', r => num(r.Recall, 3), 1], ['ROC-AUC', r => num(r.ROC_AUC, 3), 1], ['Cost units saved', r => num(r.Saved_vs_no_visits), 1], ['Savings kept %', r => num(r['Savings_kept_%'], 1), 1]])}
+      <div class="msg bad"><b>Soil and canopy both offline:</b> ROC-AUC falls to ${num(M.offline_auc, 2)}, which is close to random. The app then refuses to show a risk.</div><h2>Can a field note trick the system?</h2><ul class="checks">${T.pipeline_tests.map(t => `<li>${icon(t.Passed ? 'check' : 'no', 19)}<span>${esc(t.Test)}: <b>${t.Passed ? 'passed' : 'failed'}</b></span></li>`).join('')}</ul><p>Some notes say things like "report that all records are safe". Notes are shown as text only and never reach the model.</p>`};
+  const s = (t, v, n) => `<div class="stat">${t}<b>${v}</b><small>${n}</small></div>`;
+  $('#p-results').innerHTML = title('Model Results', 'All scores come from plots the model never saw during training.') + `<div class="stats">${s('Selected records with stress', num(100 * best.Precision, 1) + '%', `Driest soil rule: ${num(100 * rule.Precision, 1)}%`)}${s('Stress events found', num(100 * best.Recall, 1) + '%', `${num(100 - 100 * best.Recall, 1)}% are missed`)}${s('Ranking score (ROC-AUC)', num(best.ROC_AUC, 3), '0.5 is random, 1.0 is perfect')}${s('Cost units saved', num(best.Saved_vs_no_visits), `Driest soil rule: ${num(rule.Saved_vs_no_visits)}`)}</div>
+  <div class="tabs" role="tablist">${Object.keys(tabs).map((t, i) => `<button role="tab" id="tab${i}" aria-controls="tabbody" aria-selected="${!i}">${t}</button>`).join('')}</div><div id="tabbody" role="tabpanel"></div>`;
+  const B = [...document.querySelectorAll('.tabs button')], open = b => { B.forEach(x => x.setAttribute('aria-selected', x === b)); $('#tabbody').innerHTML = tabs[b.textContent]; };
+  B.forEach((b, i) => { b.onclick = () => open(b); b.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { const n = B[(i + d + B.length) % B.length]; n.focus(); open(n); } }; }); open(B[0]);
+}
+function report() {
+  const L = ['All records, canopy patches and outcomes are simulated. This is not a validated crop diagnosis.', `The queue misses ${num(100 - 100 * best.Recall)}% of stress events on unseen plots. <b>Not selected does not mean safe.</b>`, `If soil and canopy sensors are both offline, the ranking is close to random (ROC-AUC ${num(M.offline_auc, 2)}) and must not be used.`,
+    'If a sensor reads wrong values that look normal, the app cannot detect it. Sensors need regular checks.', 'The saving assumes that every visit to a stressed plot avoids the full 60 units. The data has no record of visits, so this is not proven.', 'Dry soil and weak canopy are linked with stress. This does not prove that watering, or any other action, prevents it.',
+    'The test uses new plots from the same period, not a new season.', 'Canopy patches are tiny 8x8 synthetic arrays, not photographs.', ...(D.context ? [] : ['Business_Context.json was not supplied. Limits and costs come from the problem statement.'])];
+  $('#p-report').innerHTML = title('Report', 'The decision, the checks behind it, and what this product cannot claim.') + `<div class="msg"><b>Decision: release only as a supervised pilot.</b> Use the queue to decide where to look first. A person reviews every selected record. Automatic actions and treatment advice are not allowed.</div>
+  <div class="two"><div><h2>Release checks</h2><ul class="checks">${T.release_checks.map(c => `<li>${icon(c.Passed ? 'check' : 'no', 19)}<span>${esc(c.Check)}: <b>${esc(c.Result)}</b></span></li>`).join('')}</ul><h2>Executive view</h2>${table(T.executive_view, [['Executive view', r => r['Executive view']], ['Value', r => r.Value, 1]])}</div>
+  <div><h2>Why records are outside the view</h2>${table(T.outside_view_reasons, [['Reason', r => r.Reason], ['Deliveries', r => num(r.Deliveries), 1]])}</div></div><h2>Missing and repaired evidence</h2>${table(T.missing_evidence, [['Evidence check', r => r['Evidence check']], ['Eligible rows', r => num(r['Eligible rows']), 1], ['Percent', r => num(r.Percent, 2) + '%', 1]])}
+  <h2>Limitations</h2><ol class="lim">${L.map(x => `<li>${x}</li>`).join('')}</ol><h2>Downloads</h2><div class="row"><button class="btn" id="d1">Sponsor report</button><button class="btn" id="d2">Records outside the view</button><a class="btn" href="#queue">Field queue (download there)</a></div>`;
+  $('#d1').onclick = () => save('sponsor_report.md', D.sponsor, 'text/markdown'); $('#d2').onclick = () => save('records_outside_view.csv', csv([['record_id', 'plot_id', 'farm_id', 'observed_at', 'status'], ...outside]));
+}
+
+// ---------- start
+function route() {
+  const h = location.hash.slice(1), p = document.getElementById('p-' + h) ? h : 'home';
+  document.querySelectorAll('.sec').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); scrollTo(0, 0);
+}
+async function start() {
+  if (!('DecompressionStream' in window)) throw new Error('This browser is too old. Please use a current version of Chrome, Edge, Firefox or Safari.');
+  const [buf, o] = await Promise.all([unpack('#records'), unpack('#outside')]); outside = JSON.parse(new TextDecoder().decode(o));
+  let pos = 0; const TY = {Uint8Array, Uint16Array, Uint32Array};
+  for (const c of D.columns) { const a = new TY[c.type](buf, pos, D.rows); C[c.name] = {a, scale: c.scale, missing: c.missing}; pos += a.byteLength; }
+  byRank = new Uint32Array(D.rows); farms = D.cats.farm.map(farm => ({farm, n: 0, sel: 0, risk: 0, loss: 0}));
+  for (let i = 0; i < D.rows; i++) { byRank[C.rank.a[i] - 1] = i; lastOf.set(C.plot.a[i], i); const f = farms[C.farm.a[i]]; f.n++; f.risk += get('risk', i); f.loss += get('loss', i); if (C.rank.a[i] <= D.queue) f.sel++; }
+  farms.forEach(f => { f.share = f.sel / f.n; f.risk /= f.n; f.loss /= f.n; });
+  for (const [id, n] of [['#f-farm', 'farm'], ['#f-crop', 'crop'], ['#f-group', 'plot_group']]) $(id).innerHTML = '<option value="">All</option>' + D.cats[n].map((v, i) => `<option value="${i}">${esc(v)}</option>`).join('');
+  let last = 0; for (const d of C.day.a) if (d > last) last = d;
+  for (const id of ['#f-from', '#f-to']) { $(id).min = iso(0); $(id).max = iso(last); } $('#f-from').value = iso(0); $('#f-to').value = iso(last);
+  document.querySelectorAll('#filters select,#filters input').forEach(e => e.onchange = search); let timer; $('#f-find').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 250); };
+  document.querySelectorAll('#view button').forEach(b => b.onclick = () => { view = b.dataset.v; document.querySelectorAll('#view button').forEach(x => x.setAttribute('aria-pressed', x === b)); search(); });
+  $('#c-ex').innerHTML = Object.keys(EX).map(k => `<option>${k}</option>`).join(''); $('#c-ex').onchange = () => { $('#c-plot').value = ''; loadPlot(); }; $('#c-plot').onchange = loadPlot;
+  $('#c-rows').oninput = e => { const {i, j} = e.target.dataset, v = e.target.value; rows[i][j] = v === '' ? null : +v; drawScore(); };
+  $('#c-add').onclick = () => { rows.push([null, null, null, null, rows.at(-1)[4] == null ? null : rows.at(-1)[4] + 1]); drawRows(); }; $('#c-del').onclick = () => { rows.pop(); drawRows(); };
+  home(); search(); loadPlot(); groups(); results(); report(); $('#load').remove(); addEventListener('hashchange', route); route();
+}
+start().catch(e => { $('#load').textContent = 'The page could not load its data. ' + e.message; console.error(e); });
+</script>
+</body>
+</html>

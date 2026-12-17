@@ -1,0 +1,4 @@
+Method,MAE,RMSE,Avg_predicted,Avg_actual
+Always zero,3.014,6.737,0.0,3.014
+Always training average,4.65,6.026,2.987,3.014
+CHOSEN: Logistic + Ridge (ML),4.154,5.583,2.974,3.014

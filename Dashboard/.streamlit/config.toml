@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#173417"
+backgroundColor = "#fbfaf5"
+secondaryBackgroundColor = "#f1f3e8"
+textColor = "#1d241b"
+linkColor = "#245021"
+borderColor = "#dfe3d6"
+baseRadius = "8px"
+font = "Lato:https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap, sans-serif"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&display=swap, Georgia, serif"
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"

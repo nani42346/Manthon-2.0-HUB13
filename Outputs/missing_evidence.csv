@@ -1,0 +1,12 @@
+Evidence check,Eligible rows,Percent
+Missing soil_moisture_pct,4301,0.9
+Missing air_temperature_c,4396,0.92
+Missing rainfall_mm,4189,0.87
+Missing canopy_index,4327,0.9
+Missing growth_day,4349,0.91
+Canopy patch missing,374607,78.17
+Canopy patch broken (not 8x8),11002,2.3
+Farm repaired from same plot,10795,2.25
+Crop repaired from same plot,3595,0.75
+Conflicting copy was resolved,1798,0.38
+Outcome label not trusted (excluded from training/testing),10685,2.23

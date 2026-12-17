@@ -1,0 +1,26 @@
+# Raw dataset (215 MB, over the GitHub 100 MB file limit)
+UC04_Agriculture_Unclean_500k.json
+Business_Context.json
+
+# Large or extra files the notebook creates again
+Outputs/raw_flattened.csv
+Outputs/plot_group_members.csv
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
